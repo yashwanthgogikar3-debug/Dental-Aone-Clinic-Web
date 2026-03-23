@@ -1,0 +1,326 @@
+Build a complete professional dental clinic website 
+for "A-One Dental Clinic" in Hyderabad.
+Design must look premium, clean and medically 
+credible — like a top private dental practice.
+
+CLINIC DETAILS:
+Name: A-One Dental Clinic
+Rating: 4.8/5 stars — 12 Google Reviews
+Address: Pillar No 92, Opp Kinara Grand, 
+         Attapur Main Road, Besides Rise Hospital,
+         Moghal Nagar, Hyderabad, Telangana 500006
+Phone: 092478 14035
+Timings: Open until 9:00 PM
+Known for: Affordable treatment, experienced doctor,
+           root canal, tooth surgery, 
+           excellent patient experience
+
+REAL PATIENT QUOTES TO USE:
+- "Good and experienced doctor"
+- "Cheap, highly recommended for dental treatments"
+- "Excellent ambience, well mannered doctor"
+
+DESIGN REQUIREMENTS:
+- Color palette:
+  Background: #ffffff pure white
+  Primary: #1a3c5e deep navy blue
+  Accent: #0d9488 medical teal
+  Section bg: #f8fafc light gray
+  Text: #334155 dark slate
+  Muted: #64748b
+- Fonts: "Plus Jakarta Sans" for headings,
+  "Inter" for body — both from Google Fonts
+- NO emojis anywhere
+- NO bright neon colors
+- Clean minimal medical aesthetic
+- Thin borders, subtle shadows
+- Lots of white space
+- Rectangular buttons with 6px border radius
+- Feels like Apollo Hospitals meets 
+  boutique dental practice
+
+SECTION 1 — NAVBAR:
+Fixed white navbar with subtle bottom shadow
+Left: Navy square with "A1" text + 
+      "A-One Dental Clinic" in navy bold
+Center links in slate gray:
+Home | About | Services | Gallery | 
+Reviews | Contact
+Right: "Book Appointment" teal button
+Mobile hamburger menu
+
+SECTION 2 — HERO:
+Two column — content left, image right
+Left:
+- Small tag: "4.8 Rated — Attapur, Hyderabad"
+- Heading in navy:
+  "Quality Dental Care at Affordable Prices"
+- Teal subheading:
+  "A-One Dental Clinic — Moghal Nagar, Hyderabad"
+- Description:
+  "Comprehensive dental treatments delivered 
+  with precision and genuine care. Located 
+  conveniently on Attapur Main Road, our clinic 
+  offers expert dental services at prices 
+  accessible to every family in Hyderabad."
+- Two buttons:
+  Filled teal: "Book Appointment"
+  Outlined navy: "Our Services"
+- 4 stat boxes:
+  "4.8/5" — Google Rating
+  "12+" — Verified Reviews
+  "₹150" — Starting Fee
+  "100%" — Painless Treatment
+
+Right:
+Photo: https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=700&auto=format&fit=crop
+Floating card: checkmark + 
+"Experienced Doctor" + 
+"Root Canal & Surgical Specialist"
+
+SECTION 3 — TRUST BAR:
+4 columns on gray background:
+- Verified Clinic — Google Certified
+- Affordable Pricing — Transparent Costs
+- Experienced Doctor — Qualified Specialist
+- Hygienic Standards — Sterilized Equipment
+
+SECTION 4 — ABOUT:
+Two column layout
+Left photo:
+https://images.unsplash.com/photo-1606811971618-4486d14f3f99?w=600&auto=format&fit=crop
+
+Right content:
+Label: "ABOUT THE CLINIC"
+Heading: "Trusted Dental Care in Attapur Since Day One"
+Body:
+"A-One Dental Clinic has been serving the 
+Moghal Nagar and Attapur community with 
+comprehensive dental care that combines 
+clinical expertise with patient-first values.
+
+Our experienced dentist is known for a 
+gentle, methodical approach — taking time 
+to explain every procedure clearly and 
+ensuring patients feel comfortable throughout 
+their visit. Our clinic follows strict 
+sterilization protocols and uses modern 
+dental equipment for accurate diagnosis 
+and effective treatment.
+
+Conveniently located beside Rise Hospital 
+on Attapur Main Road, we are easily 
+accessible from Attapur, Rajendra Nagar, 
+Langerhouse and surrounding areas."
+
+4 checkmark rows:
+- Root Canal & Surgical Treatments
+- Transparent Pricing — No Hidden Costs
+- Modern Equipment & Sterilization
+- All Age Groups Welcome
+
+SECTION 5 — SERVICES:
+Label: "CLINICAL SERVICES"
+Heading: "Comprehensive Dental Treatments"
+Subtext: "From routine checkups to advanced 
+surgical procedures — all under one roof"
+
+12 service cards in 4-column grid:
+White cards, 1px border, teal top 
+accent line on hover, no icons:
+
+1. Root Canal Treatment
+   "Single and multi-visit RCT using 
+   advanced rotary endodontic systems"
+
+2. Tooth Surgery
+   "Oral surgical procedures including 
+   impacted and complex extractions"
+
+3. Teeth Cleaning & Scaling
+   "Ultrasonic scaling and prophylaxis 
+   for healthy gums and fresh breath"
+
+4. Dental Fillings
+   "Tooth-colored composite restorations 
+   for cavities and fractures"
+
+5. Teeth Whitening
+   "Professional in-office bleaching 
+   for visibly whiter teeth"
+
+6. Dental Crowns & Bridges
+   "Ceramic and PFM restorations 
+   for damaged or missing teeth"
+
+7. Tooth Extraction
+   "Safe and painless simple and 
+   surgical extractions"
+
+8. Dental Implants
+   "Permanent titanium implant solutions 
+   for missing teeth"
+
+9. Gum Treatment
+   "Comprehensive periodontal therapy 
+   and gum disease management"
+
+10. Orthodontic Treatment
+    "Braces and aligner therapy 
+    for teeth alignment correction"
+
+11. Pediatric Dentistry
+    "Gentle dental care designed 
+    specifically for children"
+
+12. Dentures
+    "Custom fitted complete and 
+    partial removable dentures"
+
+SECTION 6 — WHY CHOOSE US:
+4 cards on light gray background:
+No icons — just clean typography
+
+1. Experienced Doctor
+   "Qualified dental surgeon with 
+   expertise in root canal and 
+   oral surgical procedures"
+
+2. Affordable Treatment
+   "Quality dental care at prices 
+   accessible to every family — 
+   no compromise on standards"
+
+3. Prime Location
+   "Easily accessible on Attapur 
+   Main Road beside Rise Hospital, 
+   Moghal Nagar"
+
+4. Patient Comfort
+   "Gentle approach, clear 
+   communication and a 
+   welcoming clinic environment"
+
+SECTION 7 — GALLERY:
+Label: "OUR FACILITY"
+Heading: "Inside A-One Dental Clinic"
+
+6 photos in masonry grid:
+
+Photo 1 (tall — spans 2 rows):
+https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=700&auto=format&fit=crop
+
+Photo 2:
+https://images.unsplash.com/photo-1588776814546-1ffedbe47add?w=500&auto=format&fit=crop
+
+Photo 3:
+https://images.unsplash.com/photo-1609840114035-3c981b782dfe?w=500&auto=format&fit=crop
+
+Photo 4:
+https://images.unsplash.com/photo-1598256989800-fe5f95da9787?w=500&auto=format&fit=crop
+
+Photo 5:
+https://images.unsplash.com/photo-1571772996211-2f02c9727629?w=500&auto=format&fit=crop
+
+Photo 6:
+https://images.unsplash.com/photo-1606811971618-4486d14f3f99?w=500&auto=format&fit=crop
+
+Subtle zoom effect on hover
+
+SECTION 8 — PATIENT REVIEWS:
+Label: "PATIENT TESTIMONIALS"
+Heading: "What Our Patients Say"
+
+3 clean white review cards:
+Navy circle with patient initials,
+teal star ratings, thin border
+
+Review 1 — 5 stars:
+"My experience with A-One Dental Clinic 
+was excellent. I had my root canal treatment 
+done here and the ambience is very good. 
+The doctor is well-mannered and explains 
+everything clearly throughout the procedure."
+— Moid A. — Root Canal Treatment
+
+Review 2 — 5 stars:
+"Had my tooth surgery done here and 
+the treatment was excellent. Very professional 
+approach and the doctor made me feel 
+completely comfortable throughout."
+— Bushra J. — Tooth Surgery
+
+Review 3 — 5 stars:
+"One of the best dental clinics I have 
+consulted. Experienced doctor, clean 
+environment and affordable pricing. 
+Highly recommended to everyone."
+— Gautham G. — General Consultation
+
+SECTION 9 — BOOK APPOINTMENT:
+Deep navy background section
+Two columns:
+
+Left — Clinic information:
+White heading: "Schedule Your Visit"
+Gray subtext:
+"Book your appointment at A-One Dental 
+Clinic. Walk-ins also welcome during 
+clinic hours."
+
+Hours card in semi-transparent white:
+Monday — Saturday
+Morning: 10:00 AM — 2:00 PM
+Evening: 4:00 PM — 9:00 PM
+Sunday: By Appointment
+
+Contact card:
+Phone: 092478 14035
+Address: Pillar No 92, Attapur Main Rd,
+Moghal Nagar, Hyderabad - 500006
+
+Right — Appointment form:
+White form on navy background
+Fields:
+- Full Name (text input)
+- Phone Number (tel input)
+- Service Required (dropdown — all 12 services)
+- Preferred Date (date picker)
+- Message / Concern (textarea)
+Button: "Confirm Appointment" in teal
+On click — opens WhatsApp with 
+pre-filled appointment message to 092478 14035
+
+SECTION 10 — CONTACT & MAP:
+Two columns
+Left: Contact details card + 
+     "Get Directions" button
+Right: Google Maps embed for
+"Pillar No 92 Attapur Main Road 
+Moghal Nagar Hyderabad"
+
+FOOTER:
+Dark navy footer
+Left: A1 logo + clinic tagline +
+      short description
+Center: Quick Links list
+Right: Services + Contact info
+Bottom bar: 
+"2025 A-One Dental Clinic, Hyderabad. 
+All rights reserved."
+
+TECHNICAL REQUIREMENTS:
+- Single HTML file — all CSS and JS inside
+- Google Fonts: Plus Jakarta Sans + Inter
+- Scroll reveal using Intersection Observer
+- Pure vanilla JS — no jQuery
+- WhatsApp form opens 092478 14035
+- Fully mobile responsive
+- Smooth scroll between all sections
+- Active nav link on scroll
+- All 6 gallery images load correctly
+- Professional medical feel throughout
+- No emojis, no bright colors, 
+  no childish elements anywhere
+- Must look credible enough for 
+  a real dental clinic to approve

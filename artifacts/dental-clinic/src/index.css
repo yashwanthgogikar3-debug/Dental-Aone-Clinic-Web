@@ -1,0 +1,243 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap');
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --font-sans: var(--app-font-sans);
+  --font-heading: var(--app-font-heading);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+}
+
+:root {
+  --background: 0 0% 100%;
+  --foreground: 215 25% 27%;
+  --border: 210 40% 90%;
+  --input: 210 40% 90%;
+  --ring: 174 79% 31%;
+  --card: 0 0% 100%;
+  --card-foreground: 215 25% 27%;
+  --primary: 213 56% 24%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 210 40% 97%;
+  --secondary-foreground: 215 25% 27%;
+  --muted: 210 40% 97%;
+  --muted-foreground: 213 14% 44%;
+  --accent: 174 79% 31%;
+  --accent-foreground: 0 0% 100%;
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 0 0% 100%;
+
+  --app-font-sans: 'Inter', sans-serif;
+  --app-font-heading: 'Plus Jakarta Sans', sans-serif;
+  --radius: 0.375rem;
+
+  /* Custom dental clinic colors */
+  --navy: #1a3c5e;
+  --teal: #0d9488;
+  --teal-light: #0f9f94;
+  --slate-text: #334155;
+  --muted-text: #64748b;
+  --section-bg: #f8fafc;
+  --white: #ffffff;
+}
+
+@layer base {
+  * {
+    border-color: hsl(var(--border));
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    color: #334155;
+    background-color: #ffffff;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+}
+
+@layer utilities {
+  .font-heading {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+
+  .text-navy {
+    color: #1a3c5e;
+  }
+
+  .text-teal {
+    color: #0d9488;
+  }
+
+  .text-slate {
+    color: #334155;
+  }
+
+  .text-muted-custom {
+    color: #64748b;
+  }
+
+  .bg-navy {
+    background-color: #1a3c5e;
+  }
+
+  .bg-teal {
+    background-color: #0d9488;
+  }
+
+  .bg-section {
+    background-color: #f8fafc;
+  }
+
+  .border-teal {
+    border-color: #0d9488;
+  }
+
+  .border-navy {
+    border-color: #1a3c5e;
+  }
+
+  .btn-teal {
+    background-color: #0d9488;
+    color: white;
+    border-radius: 6px;
+    font-weight: 600;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    transition: background-color 0.2s;
+    cursor: pointer;
+  }
+
+  .btn-teal:hover {
+    background-color: #0f766e;
+  }
+
+  .btn-navy-outline {
+    background-color: transparent;
+    color: #1a3c5e;
+    border: 1.5px solid #1a3c5e;
+    border-radius: 6px;
+    font-weight: 600;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    transition: all 0.2s;
+    cursor: pointer;
+  }
+
+  .btn-navy-outline:hover {
+    background-color: #1a3c5e;
+    color: white;
+  }
+
+  .service-card {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .service-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background-color: #0d9488;
+    transform: scaleX(0);
+    transition: transform 0.2s ease;
+  }
+
+  .service-card:hover {
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    transform: translateY(-2px);
+    border-color: #cbd5e1;
+  }
+
+  .service-card:hover::before {
+    transform: scaleX(1);
+  }
+
+  .gallery-img {
+    overflow: hidden;
+  }
+
+  .gallery-img img {
+    transition: transform 0.4s ease;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .gallery-img:hover img {
+    transform: scale(1.05);
+  }
+
+  .nav-link {
+    color: #334155;
+    font-size: 0.875rem;
+    font-weight: 500;
+    transition: color 0.15s;
+    position: relative;
+  }
+
+  .nav-link:hover, .nav-link.active {
+    color: #1a3c5e;
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .stat-box {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 1.25rem;
+    text-align: center;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+  }
+
+  .trust-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+}
