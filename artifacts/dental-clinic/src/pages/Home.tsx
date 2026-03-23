@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Menu, X, Check, Star, Phone, MapPin, Clock, ChevronRight } from "lucide-react";
+import { Menu, X, Check, Star, Phone, MapPin, Clock, ChevronRight, Quote } from "lucide-react";
 
 const SERVICES = [
   {
@@ -162,7 +162,7 @@ export default function Home() {
     const id = href.replace("#", "");
     const el = document.getElementById(id);
     if (el) {
-      const offset = 72;
+      const offset = 76;
       const top = el.getBoundingClientRect().top + window.scrollY - offset;
       window.scrollTo({ top, behavior: "smooth" });
     }
@@ -179,50 +179,44 @@ export default function Home() {
           left: 0,
           right: 0,
           zIndex: 1000,
-          background: "white",
-          borderBottom: "1px solid #e2e8f0",
-          boxShadow: "0 1px 8px rgba(0,0,0,0.06)",
+          background: "linear-gradient(to right, #ffffff, #fafaf9)",
+          borderBottom: "1px solid rgba(226, 232, 240, 0.6)",
+          boxShadow: "0 4px 20px -2px rgba(0,0,0,0.03)",
         }}
       >
         <div style={{ maxWidth: 1200, margin: "0 auto", padding: "0 1.5rem" }}>
-          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", height: 68 }}>
+          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", height: 76 }}>
             {/* Logo */}
-            <a href="#home" onClick={(e) => handleNavClick(e, "#home")} style={{ display: "flex", alignItems: "center", gap: "0.75rem", textDecoration: "none" }}>
+            <a href="#home" onClick={(e) => handleNavClick(e, "#home")} style={{ display: "flex", alignItems: "center", gap: "0.875rem", textDecoration: "none" }}>
               <div
                 style={{
-                  width: 42,
-                  height: 42,
-                  background: "#1a3c5e",
-                  borderRadius: 6,
+                  width: 44,
+                  height: 44,
+                  background: "linear-gradient(135deg, #1a3c5e 0%, #2a5280 100%)",
+                  borderRadius: 10,
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
                   flexShrink: 0,
+                  boxShadow: "0 4px 10px rgba(26, 60, 94, 0.2)",
                 }}
               >
-                <span style={{ color: "white", fontFamily: "'Plus Jakarta Sans', sans-serif", fontWeight: 800, fontSize: "1rem", letterSpacing: "-0.5px" }}>A1</span>
+                <span style={{ color: "white", fontFamily: "'Plus Jakarta Sans', sans-serif", fontWeight: 800, fontSize: "1.0625rem", letterSpacing: "-0.5px" }}>A1</span>
               </div>
-              <span style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontWeight: 700, color: "#1a3c5e", fontSize: "1rem", lineHeight: 1.2 }}>
-                A-One Dental Clinic
+              <span style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontWeight: 800, color: "#1a3c5e", fontSize: "1.125rem", lineHeight: 1.2, letterSpacing: "-0.01em" }}>
+                A-One Dental<br/><span style={{ fontSize: "0.875rem", color: "#0d9488", fontWeight: 600 }}>Clinic</span>
               </span>
             </a>
 
             {/* Center Nav Links */}
-            <div className="hidden md:flex" style={{ gap: "2rem", alignItems: "center" }}>
+            <div className="hidden md:flex" style={{ gap: "2.5rem", alignItems: "center" }}>
               {NAV_LINKS.map((link) => (
                 <a
                   key={link.href}
                   href={link.href}
                   onClick={(e) => handleNavClick(e, link.href)}
-                  className="nav-link"
-                  style={{
-                    fontWeight: 500,
-                    fontSize: "0.875rem",
-                    textDecoration: "none",
-                    color: activeSection === link.href.replace("#", "") ? "#1a3c5e" : "#64748b",
-                    fontFamily: "'Inter', sans-serif",
-                    transition: "color 0.15s",
-                  }}
+                  className={`nav-link ${activeSection === link.href.replace("#", "") ? "active" : ""}`}
+                  style={{ textDecoration: "none" }}
                 >
                   {link.label}
                 </a>
@@ -234,7 +228,7 @@ export default function Home() {
               href="#appointment"
               onClick={(e) => handleNavClick(e, "#appointment")}
               className="hidden md:inline-flex btn-teal"
-              style={{ padding: "0.625rem 1.25rem", fontSize: "0.875rem", textDecoration: "none" }}
+              style={{ padding: "0.75rem 1.5rem", fontSize: "0.875rem", textDecoration: "none", letterSpacing: "0.02em" }}
             >
               Book Appointment
             </a>
@@ -245,13 +239,13 @@ export default function Home() {
               onClick={() => setMobileOpen(!mobileOpen)}
               style={{ background: "none", border: "none", cursor: "pointer", padding: 4 }}
             >
-              {mobileOpen ? <X size={22} color="#1a3c5e" /> : <Menu size={22} color="#1a3c5e" />}
+              {mobileOpen ? <X size={26} color="#1a3c5e" /> : <Menu size={26} color="#1a3c5e" />}
             </button>
           </div>
 
           {/* Mobile Menu */}
           {mobileOpen && (
-            <div style={{ borderTop: "1px solid #e2e8f0", paddingBottom: "1rem" }}>
+            <div style={{ borderTop: "1px solid rgba(226, 232, 240, 0.6)", paddingBottom: "1.5rem", paddingTop: "0.5rem" }}>
               {NAV_LINKS.map((link) => (
                 <a
                   key={link.href}
@@ -259,12 +253,14 @@ export default function Home() {
                   onClick={(e) => handleNavClick(e, link.href)}
                   style={{
                     display: "block",
-                    padding: "0.75rem 0",
+                    padding: "0.875rem 0",
                     color: "#334155",
                     textDecoration: "none",
                     fontSize: "0.9375rem",
-                    fontWeight: 500,
-                    borderBottom: "1px solid #f1f5f9",
+                    fontWeight: 600,
+                    textTransform: "uppercase",
+                    letterSpacing: "0.05em",
+                    borderBottom: "1px solid rgba(241, 245, 249, 0.8)",
                   }}
                 >
                   {link.label}
@@ -274,7 +270,7 @@ export default function Home() {
                 href="#appointment"
                 onClick={(e) => handleNavClick(e, "#appointment")}
                 className="btn-teal"
-                style={{ display: "inline-flex", marginTop: "0.75rem", padding: "0.625rem 1.25rem", fontSize: "0.9rem", textDecoration: "none" }}
+                style={{ display: "inline-flex", marginTop: "1.25rem", padding: "0.875rem 1.5rem", fontSize: "0.9375rem", textDecoration: "none", width: "100%", justifyContent: "center" }}
               >
                 Book Appointment
               </a>
@@ -284,39 +280,41 @@ export default function Home() {
       </nav>
 
       {/* HERO */}
-      <section style={{ paddingTop: 100, paddingBottom: 80, background: "white" }}>
-        <div style={{ maxWidth: 1200, margin: "0 auto", padding: "0 1.5rem" }}>
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "4rem", alignItems: "center" }} className="hero-grid">
+      <section style={{ paddingTop: 140, paddingBottom: 112, background: "#fafaf9", position: "relative", overflow: "hidden" }}>
+        <div style={{ maxWidth: 1200, margin: "0 auto", padding: "0 1.5rem", position: "relative", zIndex: 1 }}>
+          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "5rem", alignItems: "center" }} className="hero-grid">
             {/* Left content */}
             <div className="reveal">
               <div
                 style={{
                   display: "inline-flex",
                   alignItems: "center",
-                  gap: "0.5rem",
-                  background: "#f0fdfa",
+                  gap: "0.625rem",
+                  background: "linear-gradient(to right, #ffffff, #f0fdfa)",
                   border: "1px solid #ccfbf1",
                   borderRadius: 100,
-                  padding: "0.375rem 1rem",
-                  marginBottom: "1.5rem",
+                  padding: "0.5rem 1.25rem",
+                  marginBottom: "1.75rem",
+                  boxShadow: "0 4px 15px rgba(13, 148, 136, 0.08)",
                 }}
               >
-                <div style={{ display: "flex", gap: 2 }}>
+                <div style={{ display: "flex", gap: 3 }}>
                   {[1, 2, 3, 4, 5].map((i) => (
-                    <Star key={i} size={12} fill="#0d9488" color="#0d9488" />
+                    <Star key={i} size={14} fill="#0d9488" color="#0d9488" />
                   ))}
                 </div>
-                <span style={{ fontSize: "0.8125rem", color: "#0d9488", fontWeight: 600 }}>4.8 Rated — Attapur, Hyderabad</span>
+                <span style={{ fontSize: "0.875rem", color: "#0d9488", fontWeight: 700, letterSpacing: "0.02em" }}>4.8 Rated — Attapur, Hyderabad</span>
               </div>
 
               <h1
                 style={{
                   fontFamily: "'Plus Jakarta Sans', sans-serif",
-                  fontWeight: 800,
-                  fontSize: "clamp(2rem, 4vw, 3rem)",
-                  lineHeight: 1.15,
+                  fontWeight: 900,
+                  fontSize: "clamp(2.5rem, 5vw, 4rem)",
+                  lineHeight: 1.1,
+                  letterSpacing: "-0.03em",
                   color: "#1a3c5e",
-                  marginBottom: "1rem",
+                  marginBottom: "1.25rem",
                 }}
               >
                 Quality Dental Care at Affordable Prices
@@ -325,25 +323,26 @@ export default function Home() {
               <p
                 style={{
                   fontFamily: "'Plus Jakarta Sans', sans-serif",
-                  fontWeight: 600,
-                  fontSize: "1.125rem",
+                  fontWeight: 700,
+                  fontSize: "1.25rem",
                   color: "#0d9488",
-                  marginBottom: "1rem",
+                  marginBottom: "1.25rem",
+                  letterSpacing: "-0.01em",
                 }}
               >
                 A-One Dental Clinic — Moghal Nagar, Hyderabad
               </p>
 
-              <p style={{ color: "#64748b", lineHeight: 1.75, marginBottom: "2rem", fontSize: "1rem" }}>
+              <p style={{ color: "#475569", lineHeight: 1.85, marginBottom: "2.5rem", fontSize: "1.0625rem", maxWidth: "90%" }}>
                 Comprehensive dental treatments delivered with precision and genuine care. Located conveniently on Attapur Main Road, our clinic offers expert dental services at prices accessible to every family in Hyderabad.
               </p>
 
-              <div style={{ display: "flex", gap: "1rem", flexWrap: "wrap", marginBottom: "2.5rem" }}>
+              <div style={{ display: "flex", gap: "1rem", flexWrap: "wrap", marginBottom: "3rem" }}>
                 <a
                   href="#appointment"
                   onClick={(e) => handleNavClick(e, "#appointment")}
                   className="btn-teal"
-                  style={{ padding: "0.75rem 1.5rem", fontSize: "0.9375rem", textDecoration: "none" }}
+                  style={{ padding: "1rem 2rem", fontSize: "1rem", textDecoration: "none", letterSpacing: "0.02em" }}
                 >
                   Book Appointment
                 </a>
@@ -351,14 +350,14 @@ export default function Home() {
                   href="#services"
                   onClick={(e) => handleNavClick(e, "#services")}
                   className="btn-navy-outline"
-                  style={{ padding: "0.75rem 1.5rem", fontSize: "0.9375rem", textDecoration: "none" }}
+                  style={{ padding: "1rem 2rem", fontSize: "1rem", textDecoration: "none" }}
                 >
                   Our Services
                 </a>
               </div>
 
               {/* Stat Boxes */}
-              <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: "0.75rem" }} className="stat-grid">
+              <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: "1rem" }} className="stat-grid">
                 {[
                   { value: "4.8/5", label: "Google Rating" },
                   { value: "12+", label: "Verified Reviews" },
@@ -366,8 +365,8 @@ export default function Home() {
                   { value: "100%", label: "Painless Treatment" },
                 ].map((s) => (
                   <div key={s.label} className="stat-box">
-                    <div style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontWeight: 800, fontSize: "1.25rem", color: "#1a3c5e" }}>{s.value}</div>
-                    <div style={{ fontSize: "0.75rem", color: "#64748b", marginTop: 2 }}>{s.label}</div>
+                    <div style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontWeight: 900, fontSize: "1.375rem", color: "#1a3c5e", letterSpacing: "-0.02em" }}>{s.value}</div>
+                    <div style={{ fontSize: "0.8125rem", color: "#64748b", marginTop: 4, fontWeight: 500 }}>{s.label}</div>
                   </div>
                 ))}
               </div>
@@ -375,52 +374,63 @@ export default function Home() {
 
             {/* Right image */}
             <div className="reveal" style={{ position: "relative" }}>
+              {/* Decorative background radial glow */}
+              <div style={{ position: "absolute", top: "50%", left: "50%", transform: "translate(-50%, -50%)", width: "140%", height: "140%", background: "radial-gradient(circle, rgba(13, 148, 136, 0.08) 0%, transparent 60%)", zIndex: -1, borderRadius: "50%" }} />
+              
               <div
+                className="shadow-premium-lg"
                 style={{
-                  borderRadius: 12,
+                  borderRadius: "24px 24px 24px 80px",
                   overflow: "hidden",
-                  boxShadow: "0 20px 60px rgba(0,0,0,0.12)",
                   aspectRatio: "4/5",
+                  border: "8px solid white",
+                  background: "white",
+                  position: "relative",
+                  zIndex: 1,
                 }}
               >
                 <img
-                  src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=700&auto=format&fit=crop"
-                  alt="Dental clinic interior"
+                  src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=800&auto=format&fit=crop"
+                  alt="Premium dental clinic interior"
                   style={{ width: "100%", height: "100%", objectFit: "cover" }}
                 />
               </div>
+              
               {/* Floating card */}
               <div
+                className="shadow-premium"
                 style={{
                   position: "absolute",
-                  bottom: 24,
-                  left: -24,
-                  background: "white",
-                  borderRadius: 10,
-                  padding: "1rem 1.25rem",
-                  boxShadow: "0 8px 32px rgba(0,0,0,0.12)",
-                  border: "1px solid #e2e8f0",
-                  minWidth: 220,
+                  bottom: 32,
+                  left: -32,
+                  background: "rgba(255, 255, 255, 0.95)",
+                  backdropFilter: "blur(10px)",
+                  borderRadius: 16,
+                  padding: "1.25rem 1.5rem",
+                  border: "1px solid rgba(255, 255, 255, 0.5)",
+                  minWidth: 240,
+                  zIndex: 2,
                 }}
               >
-                <div style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}>
+                <div style={{ display: "flex", alignItems: "center", gap: "1rem" }}>
                   <div
                     style={{
-                      width: 36,
-                      height: 36,
-                      background: "#f0fdfa",
+                      width: 44,
+                      height: 44,
+                      background: "linear-gradient(135deg, #0d9488 0%, #0f766e 100%)",
                       borderRadius: "50%",
                       display: "flex",
                       alignItems: "center",
                       justifyContent: "center",
                       flexShrink: 0,
+                      boxShadow: "0 4px 12px rgba(13, 148, 136, 0.3)",
                     }}
                   >
-                    <Check size={18} color="#0d9488" strokeWidth={2.5} />
+                    <Check size={22} color="white" strokeWidth={3} />
                   </div>
                   <div>
-                    <div style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontWeight: 700, color: "#1a3c5e", fontSize: "0.875rem" }}>Experienced Doctor</div>
-                    <div style={{ fontSize: "0.75rem", color: "#64748b", marginTop: 2 }}>Root Canal & Surgical Specialist</div>
+                    <div style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontWeight: 800, color: "#1a3c5e", fontSize: "0.9375rem" }}>Expert Surgeon</div>
+                    <div style={{ fontSize: "0.8125rem", color: "#64748b", marginTop: 2, fontWeight: 500 }}>Root Canal & Oral Surgery</div>
                   </div>
                 </div>
               </div>
@@ -430,32 +440,33 @@ export default function Home() {
       </section>
 
       {/* TRUST BAR */}
-      <section style={{ background: "#f8fafc", borderTop: "1px solid #e2e8f0", borderBottom: "1px solid #e2e8f0" }}>
-        <div style={{ maxWidth: 1200, margin: "0 auto", padding: "2.5rem 1.5rem" }}>
+      <section style={{ background: "#ffffff", borderTop: "1px solid rgba(226, 232, 240, 0.5)", borderBottom: "1px solid rgba(226, 232, 240, 0.5)", position: "relative", zIndex: 10 }}>
+        <div style={{ maxWidth: 1200, margin: "0 auto", padding: "3rem 1.5rem" }}>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: "2rem" }} className="trust-grid">
             {[
               { title: "Verified Clinic", sub: "Google Certified" },
-              { title: "Affordable Pricing", sub: "Transparent Costs" },
-              { title: "Experienced Doctor", sub: "Qualified Specialist" },
-              { title: "Hygienic Standards", sub: "Sterilized Equipment" },
+              { title: "Premium Care", sub: "Luxurious Environment" },
+              { title: "Expert Doctor", sub: "Highly Qualified" },
+              { title: "Absolute Hygiene", sub: "Class-B Sterilization" },
             ].map((item) => (
               <div key={item.title} className="trust-item reveal">
                 <div
                   style={{
-                    width: 44,
-                    height: 44,
-                    background: "#e6faf8",
-                    borderRadius: 8,
+                    width: 52,
+                    height: 52,
+                    background: "linear-gradient(135deg, #0d9488 0%, #0f766e 100%)",
+                    borderRadius: "50%",
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
-                    marginBottom: "0.75rem",
+                    marginBottom: "1rem",
+                    boxShadow: "0 4px 12px rgba(13, 148, 136, 0.25)",
                   }}
                 >
-                  <Check size={20} color="#0d9488" strokeWidth={2.5} />
+                  <Check size={24} color="white" strokeWidth={3} />
                 </div>
-                <div style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontWeight: 700, color: "#1a3c5e", fontSize: "0.9375rem" }}>{item.title}</div>
-                <div style={{ fontSize: "0.8125rem", color: "#64748b", marginTop: 2 }}>{item.sub}</div>
+                <div style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontWeight: 800, color: "#1a3c5e", fontSize: "1.0625rem", letterSpacing: "-0.01em" }}>{item.title}</div>
+                <div style={{ fontSize: "0.875rem", color: "#64748b", marginTop: 4, fontWeight: 500 }}>{item.sub}</div>
               </div>
             ))}
           </div>
@@ -463,65 +474,67 @@ export default function Home() {
       </section>
 
       {/* ABOUT */}
-      <section id="about" style={{ padding: "6rem 0", background: "white" }}>
+      <section id="about" style={{ padding: "7rem 0", background: "#fafaf9" }}>
         <div style={{ maxWidth: 1200, margin: "0 auto", padding: "0 1.5rem" }}>
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "5rem", alignItems: "center" }} className="hero-grid">
+          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "6rem", alignItems: "center" }} className="hero-grid">
             <div className="reveal">
               <div
+                className="shadow-premium"
                 style={{
-                  borderRadius: 12,
+                  borderRadius: 20,
                   overflow: "hidden",
-                  boxShadow: "0 12px 40px rgba(0,0,0,0.1)",
                   aspectRatio: "4/5",
+                  border: "6px solid white",
                 }}
               >
                 <img
-                  src="https://images.unsplash.com/photo-1606811971618-4486d14f3f99?w=600&auto=format&fit=crop"
-                  alt="Dental clinic"
+                  src="https://images.unsplash.com/photo-1606811971618-4486d14f3f99?w=800&auto=format&fit=crop"
+                  alt="Dental clinic treatment room"
                   style={{ width: "100%", height: "100%", objectFit: "cover" }}
                 />
               </div>
             </div>
 
             <div className="reveal">
-              <div style={{ fontSize: "0.75rem", fontWeight: 700, letterSpacing: "0.1em", color: "#0d9488", marginBottom: "0.75rem", textTransform: "uppercase" }}>
+              <div style={{ fontSize: "0.8125rem", fontWeight: 800, letterSpacing: "0.15em", color: "#0d9488", marginBottom: "1rem", textTransform: "uppercase" }}>
                 About The Clinic
               </div>
               <h2
                 style={{
                   fontFamily: "'Plus Jakarta Sans', sans-serif",
-                  fontWeight: 800,
-                  fontSize: "clamp(1.5rem, 3vw, 2.25rem)",
+                  fontWeight: 900,
+                  fontSize: "clamp(2rem, 4vw, 3rem)",
                   color: "#1a3c5e",
-                  lineHeight: 1.2,
-                  marginBottom: "1.5rem",
+                  lineHeight: 1.15,
+                  marginBottom: "1.75rem",
+                  letterSpacing: "-0.03em",
                 }}
               >
-                Trusted Dental Care in Attapur Since Day One
+                Trusted Dental Excellence in Attapur
               </h2>
-              <p style={{ color: "#64748b", lineHeight: 1.8, marginBottom: "1rem", fontSize: "0.9375rem" }}>
-                A-One Dental Clinic has been serving the Moghal Nagar and Attapur community with comprehensive dental care that combines clinical expertise with patient-first values.
+              <p style={{ color: "#475569", lineHeight: 1.85, marginBottom: "1.25rem", fontSize: "1.0625rem" }}>
+                A-One Dental Clinic has been serving the Moghal Nagar and Attapur community with comprehensive dental care that combines clinical expertise with patient-first values. We believe premium dental care should be accessible.
               </p>
-              <p style={{ color: "#64748b", lineHeight: 1.8, marginBottom: "1rem", fontSize: "0.9375rem" }}>
-                Our experienced dentist is known for a gentle, methodical approach — taking time to explain every procedure clearly and ensuring patients feel comfortable throughout their visit. Our clinic follows strict sterilization protocols and uses modern dental equipment for accurate diagnosis and effective treatment.
+              <p style={{ color: "#475569", lineHeight: 1.85, marginBottom: "1.25rem", fontSize: "1.0625rem" }}>
+                Our experienced dentist is known for a gentle, methodical approach — taking time to explain every procedure clearly and ensuring patients feel completely relaxed in our modern, luxurious setting. We follow strict sterilization protocols using advanced equipment for absolute safety.
               </p>
-              <p style={{ color: "#64748b", lineHeight: 1.8, marginBottom: "2rem", fontSize: "0.9375rem" }}>
-                Conveniently located beside Rise Hospital on Attapur Main Road, we are easily accessible from Attapur, Rajendra Nagar, Langerhouse and surrounding areas.
+              <p style={{ color: "#475569", lineHeight: 1.85, marginBottom: "2.5rem", fontSize: "1.0625rem" }}>
+                Conveniently located beside Rise Hospital on Attapur Main Road, we are the premier choice for residents in Attapur, Rajendra Nagar, and Langerhouse.
               </p>
 
-              <div style={{ display: "flex", flexDirection: "column", gap: "0.75rem" }}>
+              <div style={{ display: "grid", gridTemplateColumns: "1fr", gap: "1rem" }}>
                 {[
-                  "Root Canal & Surgical Treatments",
+                  "Advanced Root Canal & Surgical Treatments",
                   "Transparent Pricing — No Hidden Costs",
-                  "Modern Equipment & Sterilization",
-                  "All Age Groups Welcome",
+                  "State-of-the-Art Equipment & Sterilization",
+                  "Comfortable, Relaxing Environment",
                 ].map((item) => (
-                  <div key={item} style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}>
+                  <div key={item} style={{ display: "flex", alignItems: "center", gap: "1rem", background: "white", padding: "1rem 1.25rem", borderRadius: 10, border: "1px solid #f1f5f9", boxShadow: "0 2px 10px rgba(0,0,0,0.02)" }}>
                     <div
                       style={{
-                        width: 22,
-                        height: 22,
-                        background: "#e6faf8",
+                        width: 28,
+                        height: 28,
+                        background: "linear-gradient(135deg, #0d9488 0%, #0f766e 100%)",
                         borderRadius: "50%",
                         display: "flex",
                         alignItems: "center",
@@ -529,9 +542,9 @@ export default function Home() {
                         flexShrink: 0,
                       }}
                     >
-                      <Check size={13} color="#0d9488" strokeWidth={3} />
+                      <Check size={16} color="white" strokeWidth={3} />
                     </div>
-                    <span style={{ color: "#334155", fontSize: "0.9375rem", fontWeight: 500 }}>{item}</span>
+                    <span style={{ color: "#1a3c5e", fontSize: "0.9375rem", fontWeight: 700 }}>{item}</span>
                   </div>
                 ))}
               </div>
@@ -541,43 +554,51 @@ export default function Home() {
       </section>
 
       {/* SERVICES */}
-      <section id="services" style={{ padding: "6rem 0", background: "#f8fafc" }}>
+      <section id="services" style={{ padding: "7rem 0", background: "#ffffff" }}>
         <div style={{ maxWidth: 1200, margin: "0 auto", padding: "0 1.5rem" }}>
-          <div style={{ textAlign: "center", marginBottom: "3.5rem" }} className="reveal">
-            <div style={{ fontSize: "0.75rem", fontWeight: 700, letterSpacing: "0.1em", color: "#0d9488", marginBottom: "0.75rem", textTransform: "uppercase" }}>
+          <div style={{ textAlign: "center", marginBottom: "4rem" }} className="reveal">
+            <div style={{ fontSize: "0.8125rem", fontWeight: 800, letterSpacing: "0.15em", color: "#0d9488", marginBottom: "1rem", textTransform: "uppercase" }}>
               Clinical Services
             </div>
             <h2
               style={{
                 fontFamily: "'Plus Jakarta Sans', sans-serif",
-                fontWeight: 800,
-                fontSize: "clamp(1.5rem, 3vw, 2.25rem)",
+                fontWeight: 900,
+                fontSize: "clamp(2rem, 4vw, 3rem)",
                 color: "#1a3c5e",
-                marginBottom: "0.75rem",
+                marginBottom: "1rem",
+                letterSpacing: "-0.03em",
               }}
             >
-              Comprehensive Dental Treatments
+              Comprehensive Dental Care
             </h2>
-            <p style={{ color: "#64748b", fontSize: "1rem", maxWidth: 500, margin: "0 auto" }}>
-              From routine checkups to advanced surgical procedures — all under one roof
+            <p style={{ color: "#64748b", fontSize: "1.0625rem", maxWidth: 600, margin: "0 auto", lineHeight: 1.85 }}>
+              From routine maintenance to complex surgical procedures, experience world-class treatment under one roof.
             </p>
           </div>
 
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: "1.25rem" }} className="services-grid">
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: "1.5rem" }} className="services-grid">
             {SERVICES.map((s) => (
-              <div key={s.title} className="service-card reveal" style={{ padding: "1.5rem" }}>
+              <div key={s.title} className="service-card reveal" style={{ padding: "1.75rem" }}>
                 <h3
+                  className="service-card-title"
                   style={{
                     fontFamily: "'Plus Jakarta Sans', sans-serif",
-                    fontWeight: 700,
-                    fontSize: "0.9375rem",
+                    fontWeight: 800,
+                    fontSize: "1.0625rem",
                     color: "#1a3c5e",
-                    marginBottom: "0.5rem",
+                    marginBottom: "0.75rem",
+                    letterSpacing: "-0.01em",
                   }}
                 >
                   {s.title}
                 </h3>
-                <p style={{ fontSize: "0.8125rem", color: "#64748b", lineHeight: 1.6 }}>{s.desc}</p>
+                <div style={{ display: "flex", flexDirection: "column", height: "100%", justifyContent: "space-between" }}>
+                  <p style={{ fontSize: "0.9375rem", color: "#64748b", lineHeight: 1.7, marginBottom: "1rem" }}>{s.desc}</p>
+                  <div style={{ display: "flex", justifyContent: "flex-end" }}>
+                    <ChevronRight size={20} className="service-card-chevron" />
+                  </div>
+                </div>
               </div>
             ))}
           </div>
@@ -585,75 +606,81 @@ export default function Home() {
       </section>
 
       {/* WHY CHOOSE US */}
-      <section style={{ padding: "6rem 0", background: "white" }}>
+      <section style={{ padding: "7rem 0", background: "#fafaf9" }}>
         <div style={{ maxWidth: 1200, margin: "0 auto", padding: "0 1.5rem" }}>
-          <div style={{ textAlign: "center", marginBottom: "3.5rem" }} className="reveal">
-            <div style={{ fontSize: "0.75rem", fontWeight: 700, letterSpacing: "0.1em", color: "#0d9488", marginBottom: "0.75rem", textTransform: "uppercase" }}>
-              Why Choose Us
+          <div style={{ textAlign: "center", marginBottom: "4rem" }} className="reveal">
+            <div style={{ fontSize: "0.8125rem", fontWeight: 800, letterSpacing: "0.15em", color: "#0d9488", marginBottom: "1rem", textTransform: "uppercase" }}>
+              The A-One Standard
             </div>
             <h2
               style={{
                 fontFamily: "'Plus Jakarta Sans', sans-serif",
-                fontWeight: 800,
-                fontSize: "clamp(1.5rem, 3vw, 2.25rem)",
+                fontWeight: 900,
+                fontSize: "clamp(2rem, 4vw, 3rem)",
                 color: "#1a3c5e",
+                letterSpacing: "-0.03em",
               }}
             >
-              What Sets Us Apart
+              Why We Are Different
             </h2>
           </div>
 
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: "1.5rem" }} className="why-grid">
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: "2rem" }} className="why-grid">
             {[
               {
-                title: "Experienced Doctor",
-                desc: "Qualified dental surgeon with expertise in root canal and oral surgical procedures",
+                title: "Expert Surgeon",
+                desc: "Highly qualified dental professional with specialized expertise in complex root canals and oral surgeries.",
               },
               {
-                title: "Affordable Treatment",
-                desc: "Quality dental care at prices accessible to every family — no compromise on standards",
+                title: "Accessible Luxury",
+                desc: "Experience premium, comfortable dental care at prices that make sense for every family.",
               },
               {
                 title: "Prime Location",
-                desc: "Easily accessible on Attapur Main Road beside Rise Hospital, Moghal Nagar",
+                desc: "Conveniently situated on Attapur Main Road beside Rise Hospital with easy accessibility.",
               },
               {
-                title: "Patient Comfort",
-                desc: "Gentle approach, clear communication and a welcoming clinic environment",
+                title: "Patient First",
+                desc: "A gentle, communicative approach ensuring you feel completely relaxed and informed at all times.",
               },
             ].map((item) => (
               <div
                 key={item.title}
-                className="reveal"
+                className="reveal shadow-premium-soft"
                 style={{
-                  background: "#f8fafc",
-                  border: "1px solid #e2e8f0",
-                  borderRadius: 10,
-                  padding: "2rem 1.5rem",
-                  transition: "box-shadow 0.2s",
+                  background: "#ffffff",
+                  border: "1px solid rgba(226, 232, 240, 0.6)",
+                  borderRadius: 16,
+                  padding: "2.5rem 2rem",
+                  transition: "all 0.3s ease",
+                  position: "relative",
+                  overflow: "hidden",
                 }}
               >
                 <div
                   style={{
-                    width: 48,
+                    position: "absolute",
+                    top: 0,
+                    left: 0,
+                    right: 0,
                     height: 4,
-                    background: "#0d9488",
-                    borderRadius: 100,
-                    marginBottom: "1.5rem",
+                    background: "linear-gradient(to right, #0d9488, #1a3c5e)",
                   }}
                 />
                 <h3
                   style={{
                     fontFamily: "'Plus Jakarta Sans', sans-serif",
-                    fontWeight: 700,
-                    fontSize: "1rem",
+                    fontWeight: 800,
+                    fontSize: "1.125rem",
                     color: "#1a3c5e",
-                    marginBottom: "0.75rem",
+                    marginBottom: "1rem",
+                    marginTop: "0.5rem",
+                    letterSpacing: "-0.01em",
                   }}
                 >
                   {item.title}
                 </h3>
-                <p style={{ fontSize: "0.875rem", color: "#64748b", lineHeight: 1.7 }}>{item.desc}</p>
+                <p style={{ fontSize: "0.9375rem", color: "#64748b", lineHeight: 1.8 }}>{item.desc}</p>
               </div>
             ))}
           </div>
@@ -661,21 +688,22 @@ export default function Home() {
       </section>
 
       {/* GALLERY */}
-      <section id="gallery" style={{ padding: "6rem 0", background: "#f8fafc" }}>
+      <section id="gallery" style={{ padding: "7rem 0", background: "#ffffff" }}>
         <div style={{ maxWidth: 1200, margin: "0 auto", padding: "0 1.5rem" }}>
-          <div style={{ textAlign: "center", marginBottom: "3.5rem" }} className="reveal">
-            <div style={{ fontSize: "0.75rem", fontWeight: 700, letterSpacing: "0.1em", color: "#0d9488", marginBottom: "0.75rem", textTransform: "uppercase" }}>
+          <div style={{ textAlign: "center", marginBottom: "4rem" }} className="reveal">
+            <div style={{ fontSize: "0.8125rem", fontWeight: 800, letterSpacing: "0.15em", color: "#0d9488", marginBottom: "1rem", textTransform: "uppercase" }}>
               Our Facility
             </div>
             <h2
               style={{
                 fontFamily: "'Plus Jakarta Sans', sans-serif",
-                fontWeight: 800,
-                fontSize: "clamp(1.5rem, 3vw, 2.25rem)",
+                fontWeight: 900,
+                fontSize: "clamp(2rem, 4vw, 3rem)",
                 color: "#1a3c5e",
+                letterSpacing: "-0.03em",
               }}
             >
-              Inside A-One Dental Clinic
+              Inside The Clinic
             </h2>
           </div>
 
@@ -684,26 +712,22 @@ export default function Home() {
               display: "grid",
               gridTemplateColumns: "repeat(3, 1fr)",
               gridTemplateRows: "auto",
-              gap: "1rem",
+              gap: "1.5rem",
             }}
             className="gallery-masonry"
           >
             {GALLERY_IMAGES.map((img, i) => (
               <div
                 key={i}
-                className="gallery-img reveal"
+                className="gallery-img reveal shadow-premium-soft"
                 style={{
-                  borderRadius: 10,
-                  overflow: "hidden",
                   gridRow: img.tall ? "span 2" : "span 1",
-                  height: img.tall ? 500 : 240,
-                  boxShadow: "0 2px 12px rgba(0,0,0,0.06)",
+                  height: img.tall ? 560 : 272,
                 }}
               >
                 <img
                   src={img.url}
                   alt={`Clinic photo ${i + 1}`}
-                  style={{ width: "100%", height: "100%", objectFit: "cover" }}
                   loading="lazy"
                 />
               </div>
@@ -713,25 +737,26 @@ export default function Home() {
       </section>
 
       {/* REVIEWS */}
-      <section id="reviews" style={{ padding: "6rem 0", background: "white" }}>
+      <section id="reviews" style={{ padding: "7rem 0", background: "#fafaf9" }}>
         <div style={{ maxWidth: 1200, margin: "0 auto", padding: "0 1.5rem" }}>
-          <div style={{ textAlign: "center", marginBottom: "3.5rem" }} className="reveal">
-            <div style={{ fontSize: "0.75rem", fontWeight: 700, letterSpacing: "0.1em", color: "#0d9488", marginBottom: "0.75rem", textTransform: "uppercase" }}>
-              Patient Testimonials
+          <div style={{ textAlign: "center", marginBottom: "4rem" }} className="reveal">
+            <div style={{ fontSize: "0.8125rem", fontWeight: 800, letterSpacing: "0.15em", color: "#0d9488", marginBottom: "1rem", textTransform: "uppercase" }}>
+              Testimonials
             </div>
             <h2
               style={{
                 fontFamily: "'Plus Jakarta Sans', sans-serif",
-                fontWeight: 800,
-                fontSize: "clamp(1.5rem, 3vw, 2.25rem)",
+                fontWeight: 900,
+                fontSize: "clamp(2rem, 4vw, 3rem)",
                 color: "#1a3c5e",
+                letterSpacing: "-0.03em",
               }}
             >
-              What Our Patients Say
+              Patient Experiences
             </h2>
           </div>
 
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "1.5rem" }} className="reviews-grid">
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "2rem" }} className="reviews-grid">
             {[
               {
                 initials: "MA",
@@ -754,29 +779,32 @@ export default function Home() {
             ].map((r) => (
               <div
                 key={r.name}
-                className="reveal"
+                className="reveal shadow-premium-soft"
                 style={{
-                  background: "white",
-                  border: "1px solid #e2e8f0",
-                  borderRadius: 10,
-                  padding: "2rem",
-                  boxShadow: "0 1px 8px rgba(0,0,0,0.04)",
+                  background: "#fffefc",
+                  border: "1px solid #f1f5f9",
+                  borderRadius: 16,
+                  padding: "2.5rem",
+                  position: "relative",
+                  overflow: "hidden",
                 }}
               >
-                <div style={{ display: "flex", gap: 3, marginBottom: "1.25rem" }}>
+                <Quote size={80} style={{ position: "absolute", top: -10, right: -10, color: "rgba(13, 148, 136, 0.05)", transform: "rotate(10deg)" }} />
+                
+                <div style={{ display: "flex", gap: 6, marginBottom: "1.5rem", position: "relative", zIndex: 1 }}>
                   {[1, 2, 3, 4, 5].map((i) => (
-                    <Star key={i} size={16} fill="#0d9488" color="#0d9488" />
+                    <Star key={i} size={18} fill="#0d9488" color="#0d9488" />
                   ))}
                 </div>
-                <p style={{ color: "#334155", lineHeight: 1.75, fontSize: "0.9375rem", marginBottom: "1.5rem", fontStyle: "italic" }}>
+                <p style={{ color: "#334155", lineHeight: 1.8, fontSize: "1.0625rem", marginBottom: "2rem", fontStyle: "italic", position: "relative", zIndex: 1 }}>
                   "{r.text}"
                 </p>
-                <div style={{ display: "flex", alignItems: "center", gap: "0.875rem" }}>
+                <div style={{ display: "flex", alignItems: "center", gap: "1rem", position: "relative", zIndex: 1 }}>
                   <div
                     style={{
-                      width: 44,
-                      height: 44,
-                      background: "#1a3c5e",
+                      width: 48,
+                      height: 48,
+                      background: "linear-gradient(135deg, #1a3c5e 0%, #2a5280 100%)",
                       borderRadius: "50%",
                       display: "flex",
                       alignItems: "center",
@@ -784,11 +812,11 @@ export default function Home() {
                       flexShrink: 0,
                     }}
                   >
-                    <span style={{ color: "white", fontFamily: "'Plus Jakarta Sans', sans-serif", fontWeight: 700, fontSize: "0.875rem" }}>{r.initials}</span>
+                    <span style={{ color: "white", fontFamily: "'Plus Jakarta Sans', sans-serif", fontWeight: 800, fontSize: "0.9375rem" }}>{r.initials}</span>
                   </div>
                   <div>
-                    <div style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontWeight: 700, color: "#1a3c5e", fontSize: "0.9rem" }}>{r.name}</div>
-                    <div style={{ fontSize: "0.8125rem", color: "#64748b" }}>{r.service}</div>
+                    <div style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontWeight: 800, color: "#1a3c5e", fontSize: "1rem" }}>{r.name}</div>
+                    <div style={{ fontSize: "0.875rem", color: "#64748b", fontWeight: 500, marginTop: 2 }}>{r.service}</div>
                   </div>
                 </div>
               </div>
@@ -798,56 +826,61 @@ export default function Home() {
       </section>
 
       {/* APPOINTMENT FORM */}
-      <section id="appointment" style={{ padding: "6rem 0", background: "#1a3c5e" }}>
-        <div style={{ maxWidth: 1200, margin: "0 auto", padding: "0 1.5rem" }}>
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "4rem", alignItems: "start" }} className="hero-grid">
+      <section id="appointment" style={{ padding: "7rem 0", background: "linear-gradient(135deg, #0f2744 0%, #1a3c5e 100%)", position: "relative" }}>
+        <div style={{ maxWidth: 1200, margin: "0 auto", padding: "0 1.5rem", position: "relative", zIndex: 1 }}>
+          <div style={{ display: "grid", gridTemplateColumns: "1fr 1.2fr", gap: "6rem", alignItems: "center" }} className="hero-grid">
             {/* Left - Clinic Info */}
             <div className="reveal">
+              <div style={{ fontSize: "0.8125rem", fontWeight: 800, letterSpacing: "0.15em", color: "#2dd4bf", marginBottom: "1rem", textTransform: "uppercase" }}>
+                Book Appointment
+              </div>
               <h2
                 style={{
                   fontFamily: "'Plus Jakarta Sans', sans-serif",
-                  fontWeight: 800,
-                  fontSize: "clamp(1.5rem, 3vw, 2.25rem)",
+                  fontWeight: 900,
+                  fontSize: "clamp(2rem, 4vw, 3rem)",
                   color: "white",
-                  lineHeight: 1.2,
-                  marginBottom: "1rem",
+                  lineHeight: 1.15,
+                  marginBottom: "1.25rem",
+                  letterSpacing: "-0.03em",
                 }}
               >
-                Schedule Your Visit
+                Schedule Your Priority Visit
               </h2>
-              <p style={{ color: "#94a3b8", lineHeight: 1.7, marginBottom: "2rem", fontSize: "0.9375rem" }}>
-                Book your appointment at A-One Dental Clinic. Walk-ins also welcome during clinic hours.
+              <p style={{ color: "#94a3b8", lineHeight: 1.85, marginBottom: "3rem", fontSize: "1.0625rem" }}>
+                Secure your consultation at A-One Dental Clinic. Our team will ensure you receive the highest standard of care without the wait. Walk-ins are also accommodated during regular hours.
               </p>
 
               {/* Hours card */}
               <div
                 style={{
-                  background: "rgba(255,255,255,0.07)",
-                  border: "1px solid rgba(255,255,255,0.12)",
-                  borderRadius: 10,
-                  padding: "1.5rem",
-                  marginBottom: "1.25rem",
+                  background: "rgba(255,255,255,0.04)",
+                  border: "1px solid rgba(255,255,255,0.08)",
+                  borderRadius: 16,
+                  padding: "2rem",
+                  marginBottom: "1.5rem",
+                  backdropFilter: "blur(10px)",
                 }}
               >
-                <div style={{ display: "flex", alignItems: "center", gap: "0.625rem", marginBottom: "1rem" }}>
-                  <Clock size={18} color="#0d9488" />
-                  <span style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontWeight: 700, color: "white", fontSize: "0.9375rem" }}>Clinic Hours</span>
+                <div style={{ display: "flex", alignItems: "center", gap: "0.75rem", marginBottom: "1.5rem" }}>
+                  <Clock size={20} color="#2dd4bf" />
+                  <span style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontWeight: 800, color: "white", fontSize: "1.0625rem" }}>Operating Hours</span>
                 </div>
-                <div style={{ display: "flex", flexDirection: "column", gap: "0.5rem" }}>
-                  <div style={{ display: "flex", justifyContent: "space-between", fontSize: "0.875rem" }}>
+                <div style={{ display: "flex", flexDirection: "column", gap: "0.875rem" }}>
+                  <div style={{ display: "flex", justifyContent: "space-between", fontSize: "0.9375rem" }}>
                     <span style={{ color: "#94a3b8" }}>Monday — Saturday</span>
                   </div>
-                  <div style={{ display: "flex", justifyContent: "space-between", fontSize: "0.875rem" }}>
+                  <div style={{ display: "flex", justifyContent: "space-between", fontSize: "0.9375rem", background: "rgba(255,255,255,0.03)", padding: "0.5rem 0.75rem", borderRadius: 8 }}>
                     <span style={{ color: "#cbd5e1" }}>Morning</span>
-                    <span style={{ color: "white", fontWeight: 500 }}>10:00 AM — 2:00 PM</span>
+                    <span style={{ color: "white", fontWeight: 600 }}>10:00 AM — 2:00 PM</span>
                   </div>
-                  <div style={{ display: "flex", justifyContent: "space-between", fontSize: "0.875rem" }}>
+                  <div style={{ display: "flex", justifyContent: "space-between", fontSize: "0.9375rem", background: "rgba(255,255,255,0.03)", padding: "0.5rem 0.75rem", borderRadius: 8 }}>
                     <span style={{ color: "#cbd5e1" }}>Evening</span>
-                    <span style={{ color: "white", fontWeight: 500 }}>4:00 PM — 9:00 PM</span>
+                    <span style={{ color: "white", fontWeight: 600 }}>4:00 PM — 9:00 PM</span>
                   </div>
-                  <div style={{ borderTop: "1px solid rgba(255,255,255,0.1)", paddingTop: "0.5rem", marginTop: "0.25rem", display: "flex", justifyContent: "space-between", fontSize: "0.875rem" }}>
+                  <div style={{ borderTop: "1px solid rgba(255,255,255,0.08)", paddingTop: "1rem", marginTop: "0.5rem", display: "flex", justifyContent: "space-between", fontSize: "0.9375rem" }}>
                     <span style={{ color: "#94a3b8" }}>Sunday</span>
-                    <span style={{ color: "white", fontWeight: 500 }}>By Appointment</span>
+                    <span style={{ color: "white", fontWeight: 600 }}>By Appointment</span>
                   </div>
                 </div>
               </div>
@@ -855,29 +888,30 @@ export default function Home() {
               {/* Contact card */}
               <div
                 style={{
-                  background: "rgba(255,255,255,0.07)",
-                  border: "1px solid rgba(255,255,255,0.12)",
-                  borderRadius: 10,
-                  padding: "1.5rem",
+                  background: "rgba(255,255,255,0.04)",
+                  border: "1px solid rgba(255,255,255,0.08)",
+                  borderRadius: 16,
+                  padding: "2rem",
+                  backdropFilter: "blur(10px)",
                 }}
               >
-                <div style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
-                  <div style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}>
-                    <div style={{ width: 36, height: 36, background: "#0d9488", borderRadius: 8, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
-                      <Phone size={16} color="white" />
+                <div style={{ display: "flex", flexDirection: "column", gap: "1.5rem" }}>
+                  <div style={{ display: "flex", alignItems: "center", gap: "1rem" }}>
+                    <div style={{ width: 44, height: 44, background: "rgba(45, 212, 191, 0.1)", border: "1px solid rgba(45, 212, 191, 0.2)", borderRadius: 10, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
+                      <Phone size={20} color="#2dd4bf" />
                     </div>
                     <div>
-                      <div style={{ fontSize: "0.75rem", color: "#94a3b8" }}>Phone</div>
-                      <a href="tel:+919247814035" style={{ color: "white", fontWeight: 600, fontSize: "0.9375rem", textDecoration: "none" }}>092478 14035</a>
+                      <div style={{ fontSize: "0.8125rem", color: "#94a3b8", fontWeight: 500, marginBottom: 2 }}>Direct Line</div>
+                      <a href="tel:+919247814035" style={{ color: "white", fontWeight: 700, fontSize: "1.125rem", textDecoration: "none" }}>092478 14035</a>
                     </div>
                   </div>
-                  <div style={{ display: "flex", alignItems: "flex-start", gap: "0.75rem" }}>
-                    <div style={{ width: 36, height: 36, background: "#0d9488", borderRadius: 8, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
-                      <MapPin size={16} color="white" />
+                  <div style={{ display: "flex", alignItems: "flex-start", gap: "1rem" }}>
+                    <div style={{ width: 44, height: 44, background: "rgba(45, 212, 191, 0.1)", border: "1px solid rgba(45, 212, 191, 0.2)", borderRadius: 10, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
+                      <MapPin size={20} color="#2dd4bf" />
                     </div>
                     <div>
-                      <div style={{ fontSize: "0.75rem", color: "#94a3b8" }}>Address</div>
-                      <div style={{ color: "white", fontWeight: 500, fontSize: "0.875rem", lineHeight: 1.6 }}>Pillar No 92, Attapur Main Rd,<br />Moghal Nagar, Hyderabad - 500006</div>
+                      <div style={{ fontSize: "0.8125rem", color: "#94a3b8", fontWeight: 500, marginBottom: 4 }}>Location</div>
+                      <div style={{ color: "white", fontWeight: 500, fontSize: "0.9375rem", lineHeight: 1.6 }}>Pillar No 92, Attapur Main Rd,<br />Moghal Nagar, Hyderabad - 500006</div>
                     </div>
                   </div>
                 </div>
@@ -887,28 +921,30 @@ export default function Home() {
             {/* Right - Form */}
             <div className="reveal">
               <div
+                className="shadow-premium-lg"
                 style={{
-                  background: "white",
-                  borderRadius: 12,
-                  padding: "2rem",
-                  boxShadow: "0 20px 60px rgba(0,0,0,0.2)",
+                  background: "#ffffff",
+                  borderRadius: 20,
+                  padding: "3rem",
+                  position: "relative",
                 }}
               >
                 <h3
                   style={{
                     fontFamily: "'Plus Jakarta Sans', sans-serif",
-                    fontWeight: 700,
+                    fontWeight: 900,
                     color: "#1a3c5e",
-                    marginBottom: "1.5rem",
-                    fontSize: "1.125rem",
+                    marginBottom: "2rem",
+                    fontSize: "1.5rem",
+                    letterSpacing: "-0.02em",
                   }}
                 >
-                  Book Your Appointment
+                  Request a Booking
                 </h3>
                 <form onSubmit={handleFormSubmit}>
-                  <div style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
+                  <div style={{ display: "flex", flexDirection: "column", gap: "1.25rem" }}>
                     <div>
-                      <label style={{ fontSize: "0.8125rem", fontWeight: 600, color: "#334155", display: "block", marginBottom: "0.375rem" }}>Full Name</label>
+                      <label style={{ fontSize: "0.875rem", fontWeight: 700, color: "#334155", display: "block", marginBottom: "0.5rem" }}>Full Name</label>
                       <input
                         type="text"
                         required
@@ -917,21 +953,22 @@ export default function Home() {
                         onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                         style={{
                           width: "100%",
-                          padding: "0.625rem 0.875rem",
+                          padding: "0.875rem 1rem",
                           border: "1px solid #e2e8f0",
-                          borderRadius: 6,
-                          fontSize: "0.9rem",
+                          background: "#fafaf9",
+                          borderRadius: 8,
+                          fontSize: "1rem",
                           color: "#334155",
                           outline: "none",
                           fontFamily: "'Inter', sans-serif",
-                          transition: "border-color 0.15s",
+                          transition: "all 0.2s ease",
                         }}
-                        onFocus={(e) => (e.target.style.borderColor = "#0d9488")}
-                        onBlur={(e) => (e.target.style.borderColor = "#e2e8f0")}
+                        onFocus={(e) => { e.target.style.borderColor = "#0d9488"; e.target.style.background = "white"; e.target.style.boxShadow = "0 0 0 3px rgba(13,148,136,0.1)"; }}
+                        onBlur={(e) => { e.target.style.borderColor = "#e2e8f0"; e.target.style.background = "#fafaf9"; e.target.style.boxShadow = "none"; }}
                       />
                     </div>
                     <div>
-                      <label style={{ fontSize: "0.8125rem", fontWeight: 600, color: "#334155", display: "block", marginBottom: "0.375rem" }}>Phone Number</label>
+                      <label style={{ fontSize: "0.875rem", fontWeight: 700, color: "#334155", display: "block", marginBottom: "0.5rem" }}>Phone Number</label>
                       <input
                         type="tel"
                         required
@@ -940,68 +977,72 @@ export default function Home() {
                         onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                         style={{
                           width: "100%",
-                          padding: "0.625rem 0.875rem",
+                          padding: "0.875rem 1rem",
                           border: "1px solid #e2e8f0",
-                          borderRadius: 6,
-                          fontSize: "0.9rem",
+                          background: "#fafaf9",
+                          borderRadius: 8,
+                          fontSize: "1rem",
                           color: "#334155",
                           outline: "none",
                           fontFamily: "'Inter', sans-serif",
-                          transition: "border-color 0.15s",
+                          transition: "all 0.2s ease",
                         }}
-                        onFocus={(e) => (e.target.style.borderColor = "#0d9488")}
-                        onBlur={(e) => (e.target.style.borderColor = "#e2e8f0")}
+                        onFocus={(e) => { e.target.style.borderColor = "#0d9488"; e.target.style.background = "white"; e.target.style.boxShadow = "0 0 0 3px rgba(13,148,136,0.1)"; }}
+                        onBlur={(e) => { e.target.style.borderColor = "#e2e8f0"; e.target.style.background = "#fafaf9"; e.target.style.boxShadow = "none"; }}
                       />
                     </div>
                     <div>
-                      <label style={{ fontSize: "0.8125rem", fontWeight: 600, color: "#334155", display: "block", marginBottom: "0.375rem" }}>Service Required</label>
+                      <label style={{ fontSize: "0.875rem", fontWeight: 700, color: "#334155", display: "block", marginBottom: "0.5rem" }}>Service Required</label>
                       <select
                         required
                         value={formData.service}
                         onChange={(e) => setFormData({ ...formData, service: e.target.value })}
                         style={{
                           width: "100%",
-                          padding: "0.625rem 0.875rem",
+                          padding: "0.875rem 1rem",
                           border: "1px solid #e2e8f0",
-                          borderRadius: 6,
-                          fontSize: "0.9rem",
+                          background: "#fafaf9",
+                          borderRadius: 8,
+                          fontSize: "1rem",
                           color: formData.service ? "#334155" : "#94a3b8",
                           outline: "none",
                           fontFamily: "'Inter', sans-serif",
-                          background: "white",
                           cursor: "pointer",
+                          transition: "all 0.2s ease",
                         }}
-                        onFocus={(e) => (e.target.style.borderColor = "#0d9488")}
-                        onBlur={(e) => (e.target.style.borderColor = "#e2e8f0")}
+                        onFocus={(e) => { e.target.style.borderColor = "#0d9488"; e.target.style.background = "white"; e.target.style.boxShadow = "0 0 0 3px rgba(13,148,136,0.1)"; }}
+                        onBlur={(e) => { e.target.style.borderColor = "#e2e8f0"; e.target.style.background = "#fafaf9"; e.target.style.boxShadow = "none"; }}
                       >
-                        <option value="">Select a service</option>
+                        <option value="">Select a specific service</option>
                         {SERVICES.map((s) => (
                           <option key={s.title} value={s.title}>{s.title}</option>
                         ))}
                       </select>
                     </div>
                     <div>
-                      <label style={{ fontSize: "0.8125rem", fontWeight: 600, color: "#334155", display: "block", marginBottom: "0.375rem" }}>Preferred Date</label>
+                      <label style={{ fontSize: "0.875rem", fontWeight: 700, color: "#334155", display: "block", marginBottom: "0.5rem" }}>Preferred Date</label>
                       <input
                         type="date"
                         value={formData.date}
                         onChange={(e) => setFormData({ ...formData, date: e.target.value })}
                         style={{
                           width: "100%",
-                          padding: "0.625rem 0.875rem",
+                          padding: "0.875rem 1rem",
                           border: "1px solid #e2e8f0",
-                          borderRadius: 6,
-                          fontSize: "0.9rem",
+                          background: "#fafaf9",
+                          borderRadius: 8,
+                          fontSize: "1rem",
                           color: "#334155",
                           outline: "none",
                           fontFamily: "'Inter', sans-serif",
+                          transition: "all 0.2s ease",
                         }}
-                        onFocus={(e) => (e.target.style.borderColor = "#0d9488")}
-                        onBlur={(e) => (e.target.style.borderColor = "#e2e8f0")}
+                        onFocus={(e) => { e.target.style.borderColor = "#0d9488"; e.target.style.background = "white"; e.target.style.boxShadow = "0 0 0 3px rgba(13,148,136,0.1)"; }}
+                        onBlur={(e) => { e.target.style.borderColor = "#e2e8f0"; e.target.style.background = "#fafaf9"; e.target.style.boxShadow = "none"; }}
                       />
                     </div>
                     <div>
-                      <label style={{ fontSize: "0.8125rem", fontWeight: 600, color: "#334155", display: "block", marginBottom: "0.375rem" }}>Message / Concern</label>
+                      <label style={{ fontSize: "0.875rem", fontWeight: 700, color: "#334155", display: "block", marginBottom: "0.5rem" }}>Message / Concern</label>
                       <textarea
                         rows={3}
                         placeholder="Describe your concern or any specific requirements..."
@@ -1009,18 +1050,20 @@ export default function Home() {
                         onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                         style={{
                           width: "100%",
-                          padding: "0.625rem 0.875rem",
+                          padding: "0.875rem 1rem",
                           border: "1px solid #e2e8f0",
-                          borderRadius: 6,
-                          fontSize: "0.9rem",
+                          background: "#fafaf9",
+                          borderRadius: 8,
+                          fontSize: "1rem",
                           color: "#334155",
                           outline: "none",
                           fontFamily: "'Inter', sans-serif",
                           resize: "vertical",
-                          minHeight: 90,
+                          minHeight: 100,
+                          transition: "all 0.2s ease",
                         }}
-                        onFocus={(e) => (e.target.style.borderColor = "#0d9488")}
-                        onBlur={(e) => (e.target.style.borderColor = "#e2e8f0")}
+                        onFocus={(e) => { e.target.style.borderColor = "#0d9488"; e.target.style.background = "white"; e.target.style.boxShadow = "0 0 0 3px rgba(13,148,136,0.1)"; }}
+                        onBlur={(e) => { e.target.style.borderColor = "#e2e8f0"; e.target.style.background = "#fafaf9"; e.target.style.boxShadow = "none"; }}
                       />
                     </div>
                     <button
@@ -1028,20 +1071,21 @@ export default function Home() {
                       className="btn-teal"
                       style={{
                         width: "100%",
-                        padding: "0.875rem",
-                        fontSize: "0.9375rem",
+                        padding: "1rem",
+                        fontSize: "1rem",
+                        letterSpacing: "0.02em",
                         border: "none",
                         display: "flex",
                         alignItems: "center",
                         justifyContent: "center",
                         gap: "0.5rem",
-                        marginTop: "0.5rem",
+                        marginTop: "1rem",
                       }}
                     >
-                      Confirm Appointment via WhatsApp
+                      Confirm Booking via WhatsApp
                     </button>
-                    <p style={{ fontSize: "0.75rem", color: "#94a3b8", textAlign: "center" }}>
-                      This will open WhatsApp with your appointment details pre-filled.
+                    <p style={{ fontSize: "0.8125rem", color: "#64748b", textAlign: "center", fontWeight: 500 }}>
+                      This securely opens WhatsApp with your details pre-filled.
                     </p>
                   </div>
                 </form>
@@ -1052,45 +1096,46 @@ export default function Home() {
       </section>
 
       {/* CONTACT & MAP */}
-      <section id="contact" style={{ padding: "6rem 0", background: "white" }}>
+      <section id="contact" style={{ padding: "7rem 0", background: "#ffffff" }}>
         <div style={{ maxWidth: 1200, margin: "0 auto", padding: "0 1.5rem" }}>
-          <div style={{ textAlign: "center", marginBottom: "3.5rem" }} className="reveal">
-            <div style={{ fontSize: "0.75rem", fontWeight: 700, letterSpacing: "0.1em", color: "#0d9488", marginBottom: "0.75rem", textTransform: "uppercase" }}>
+          <div style={{ textAlign: "center", marginBottom: "4rem" }} className="reveal">
+            <div style={{ fontSize: "0.8125rem", fontWeight: 800, letterSpacing: "0.15em", color: "#0d9488", marginBottom: "1rem", textTransform: "uppercase" }}>
               Find Us
             </div>
             <h2
               style={{
                 fontFamily: "'Plus Jakarta Sans', sans-serif",
-                fontWeight: 800,
-                fontSize: "clamp(1.5rem, 3vw, 2.25rem)",
+                fontWeight: 900,
+                fontSize: "clamp(2rem, 4vw, 3rem)",
                 color: "#1a3c5e",
+                letterSpacing: "-0.03em",
               }}
             >
-              Visit Our Clinic
+              Visit The Clinic
             </h2>
           </div>
 
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 2fr", gap: "2.5rem", alignItems: "start" }} className="contact-grid">
-            <div className="reveal">
+          <div style={{ display: "grid", gridTemplateColumns: "1fr 2fr", gap: "3rem", alignItems: "start" }} className="contact-grid">
+            <div className="reveal shadow-premium-soft" style={{ borderRadius: 16 }}>
               <div
                 style={{
-                  background: "#f8fafc",
-                  border: "1px solid #e2e8f0",
-                  borderRadius: 12,
-                  padding: "2rem",
+                  background: "#fafaf9",
+                  border: "1px solid rgba(226, 232, 240, 0.8)",
+                  borderRadius: 16,
+                  padding: "2.5rem 2rem",
                 }}
               >
-                <h3 style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontWeight: 700, color: "#1a3c5e", marginBottom: "1.5rem", fontSize: "1.0625rem" }}>
-                  Contact Details
+                <h3 style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontWeight: 900, color: "#1a3c5e", marginBottom: "2rem", fontSize: "1.25rem", letterSpacing: "-0.01em" }}>
+                  Location Details
                 </h3>
-                <div style={{ display: "flex", flexDirection: "column", gap: "1.25rem" }}>
-                  <div style={{ display: "flex", gap: "0.875rem", alignItems: "flex-start" }}>
-                    <div style={{ width: 38, height: 38, background: "#e6faf8", borderRadius: 8, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
-                      <MapPin size={18} color="#0d9488" />
+                <div style={{ display: "flex", flexDirection: "column", gap: "1.75rem" }}>
+                  <div style={{ display: "flex", gap: "1rem", alignItems: "flex-start" }}>
+                    <div style={{ width: 42, height: 42, background: "linear-gradient(135deg, #0d9488 0%, #0f766e 100%)", borderRadius: 10, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, boxShadow: "0 4px 10px rgba(13,148,136,0.2)" }}>
+                      <MapPin size={20} color="white" />
                     </div>
                     <div>
-                      <div style={{ fontWeight: 600, color: "#1a3c5e", fontSize: "0.875rem", marginBottom: 2 }}>Address</div>
-                      <div style={{ color: "#64748b", fontSize: "0.875rem", lineHeight: 1.6 }}>
+                      <div style={{ fontWeight: 800, color: "#1a3c5e", fontSize: "0.9375rem", marginBottom: 4 }}>Address</div>
+                      <div style={{ color: "#475569", fontSize: "0.9375rem", lineHeight: 1.7 }}>
                         Pillar No 92, Opp Kinara Grand,<br />
                         Attapur Main Road, Besides Rise Hospital,<br />
                         Moghal Nagar, Hyderabad - 500006
@@ -1098,23 +1143,23 @@ export default function Home() {
                     </div>
                   </div>
 
-                  <div style={{ display: "flex", gap: "0.875rem", alignItems: "center" }}>
-                    <div style={{ width: 38, height: 38, background: "#e6faf8", borderRadius: 8, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
-                      <Phone size={18} color="#0d9488" />
+                  <div style={{ display: "flex", gap: "1rem", alignItems: "center" }}>
+                    <div style={{ width: 42, height: 42, background: "linear-gradient(135deg, #0d9488 0%, #0f766e 100%)", borderRadius: 10, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, boxShadow: "0 4px 10px rgba(13,148,136,0.2)" }}>
+                      <Phone size={20} color="white" />
                     </div>
                     <div>
-                      <div style={{ fontWeight: 600, color: "#1a3c5e", fontSize: "0.875rem", marginBottom: 2 }}>Phone</div>
-                      <a href="tel:+919247814035" style={{ color: "#64748b", fontSize: "0.875rem", textDecoration: "none" }}>092478 14035</a>
+                      <div style={{ fontWeight: 800, color: "#1a3c5e", fontSize: "0.9375rem", marginBottom: 4 }}>Phone</div>
+                      <a href="tel:+919247814035" style={{ color: "#475569", fontSize: "0.9375rem", textDecoration: "none", fontWeight: 500 }}>092478 14035</a>
                     </div>
                   </div>
 
-                  <div style={{ display: "flex", gap: "0.875rem", alignItems: "center" }}>
-                    <div style={{ width: 38, height: 38, background: "#e6faf8", borderRadius: 8, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
-                      <Clock size={18} color="#0d9488" />
+                  <div style={{ display: "flex", gap: "1rem", alignItems: "center" }}>
+                    <div style={{ width: 42, height: 42, background: "linear-gradient(135deg, #0d9488 0%, #0f766e 100%)", borderRadius: 10, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, boxShadow: "0 4px 10px rgba(13,148,136,0.2)" }}>
+                      <Clock size={20} color="white" />
                     </div>
                     <div>
-                      <div style={{ fontWeight: 600, color: "#1a3c5e", fontSize: "0.875rem", marginBottom: 2 }}>Open Until</div>
-                      <div style={{ color: "#64748b", fontSize: "0.875rem" }}>9:00 PM (Mon—Sat)</div>
+                      <div style={{ fontWeight: 800, color: "#1a3c5e", fontSize: "0.9375rem", marginBottom: 4 }}>Open Until</div>
+                      <div style={{ color: "#475569", fontSize: "0.9375rem", fontWeight: 500 }}>9:00 PM (Mon—Sat)</div>
                     </div>
                   </div>
                 </div>
@@ -1129,19 +1174,20 @@ export default function Home() {
                     alignItems: "center",
                     justifyContent: "center",
                     gap: "0.5rem",
-                    marginTop: "1.75rem",
-                    padding: "0.75rem 1.25rem",
+                    marginTop: "2.5rem",
+                    padding: "1rem",
                     textDecoration: "none",
-                    fontSize: "0.9rem",
+                    fontSize: "0.9375rem",
+                    letterSpacing: "0.02em",
                   }}
                 >
                   Get Directions
-                  <ChevronRight size={16} />
+                  <ChevronRight size={18} />
                 </a>
               </div>
             </div>
 
-            <div className="reveal" style={{ borderRadius: 12, overflow: "hidden", height: 420, boxShadow: "0 4px 20px rgba(0,0,0,0.08)", border: "1px solid #e2e8f0" }}>
+            <div className="reveal shadow-premium" style={{ borderRadius: 16, overflow: "hidden", height: 500, border: "6px solid white" }}>
               <iframe
                 src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3808.4835267!2d78.4074!3d17.3752!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcba85a48dd4e09%3A0x9cf5c65eed8ef4a7!2sAttapur%20Main%20Road%2C%20Moghal%20Nagar%2C%20Hyderabad%2C%20Telangana!5e0!3m2!1sen!2sin!4v1680000000000!5m2!1sen!2sin"
                 width="100%"
@@ -1158,34 +1204,34 @@ export default function Home() {
       </section>
 
       {/* FOOTER */}
-      <footer style={{ background: "#0f2640", color: "white" }}>
-        <div style={{ maxWidth: 1200, margin: "0 auto", padding: "4rem 1.5rem 0" }}>
-          <div style={{ display: "grid", gridTemplateColumns: "2fr 1fr 1fr 1.5fr", gap: "3rem" }} className="footer-grid">
+      <footer style={{ background: "radial-gradient(circle at top right, #0d2138, #0a192f)", color: "white", position: "relative" }}>
+        <div style={{ maxWidth: 1200, margin: "0 auto", padding: "5rem 1.5rem 0", position: "relative", zIndex: 1 }}>
+          <div style={{ display: "grid", gridTemplateColumns: "2fr 1fr 1fr 1.5fr", gap: "4rem" }} className="footer-grid">
             {/* Brand */}
             <div>
-              <div style={{ display: "flex", alignItems: "center", gap: "0.75rem", marginBottom: "1rem" }}>
-                <div style={{ width: 40, height: 40, background: "#0d9488", borderRadius: 6, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
-                  <span style={{ color: "white", fontFamily: "'Plus Jakarta Sans', sans-serif", fontWeight: 800, fontSize: "0.9375rem" }}>A1</span>
+              <div style={{ display: "flex", alignItems: "center", gap: "0.875rem", marginBottom: "1.5rem" }}>
+                <div style={{ width: 44, height: 44, background: "linear-gradient(135deg, #0d9488 0%, #0f766e 100%)", borderRadius: 10, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
+                  <span style={{ color: "white", fontFamily: "'Plus Jakarta Sans', sans-serif", fontWeight: 800, fontSize: "1.0625rem" }}>A1</span>
                 </div>
-                <span style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontWeight: 700, color: "white", fontSize: "1rem" }}>A-One Dental Clinic</span>
+                <span style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontWeight: 800, color: "white", fontSize: "1.25rem", letterSpacing: "-0.01em" }}>A-One Dental Clinic</span>
               </div>
-              <p style={{ color: "#94a3b8", fontSize: "0.875rem", lineHeight: 1.7, maxWidth: 280 }}>
-                Quality dental care at affordable prices for every family in Hyderabad. Serving Moghal Nagar and Attapur with expert, compassionate dental services.
+              <p style={{ color: "#94a3b8", fontSize: "0.9375rem", lineHeight: 1.8, maxWidth: 300 }}>
+                Premium dental care at prices that make sense. Serving Moghal Nagar and Attapur with expert, uncompromising dental services.
               </p>
             </div>
 
             {/* Quick Links */}
             <div>
-              <h4 style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontWeight: 700, color: "white", marginBottom: "1rem", fontSize: "0.9375rem" }}>Quick Links</h4>
-              <div style={{ display: "flex", flexDirection: "column", gap: "0.625rem" }}>
+              <h4 style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontWeight: 800, color: "white", marginBottom: "1.5rem", fontSize: "1.0625rem", letterSpacing: "-0.01em" }}>Quick Links</h4>
+              <div style={{ display: "flex", flexDirection: "column", gap: "0.875rem" }}>
                 {["Home", "About", "Services", "Gallery", "Reviews", "Contact"].map((link) => (
                   <a
                     key={link}
                     href={`#${link.toLowerCase()}`}
                     onClick={(e) => handleNavClick(e, `#${link.toLowerCase()}`)}
-                    style={{ color: "#94a3b8", fontSize: "0.875rem", textDecoration: "none", transition: "color 0.15s" }}
-                    onMouseEnter={(e) => (e.currentTarget.style.color = "#0d9488")}
-                    onMouseLeave={(e) => (e.currentTarget.style.color = "#94a3b8")}
+                    style={{ color: "#94a3b8", fontSize: "0.9375rem", textDecoration: "none", transition: "all 0.2s ease", fontWeight: 500 }}
+                    onMouseEnter={(e) => { e.currentTarget.style.color = "#2dd4bf"; e.currentTarget.style.transform = "translateX(4px)"; }}
+                    onMouseLeave={(e) => { e.currentTarget.style.color = "#94a3b8"; e.currentTarget.style.transform = "translateX(0)"; }}
                   >
                     {link}
                   </a>
@@ -1195,16 +1241,16 @@ export default function Home() {
 
             {/* Services */}
             <div>
-              <h4 style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontWeight: 700, color: "white", marginBottom: "1rem", fontSize: "0.9375rem" }}>Services</h4>
-              <div style={{ display: "flex", flexDirection: "column", gap: "0.625rem" }}>
+              <h4 style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontWeight: 800, color: "white", marginBottom: "1.5rem", fontSize: "1.0625rem", letterSpacing: "-0.01em" }}>Services</h4>
+              <div style={{ display: "flex", flexDirection: "column", gap: "0.875rem" }}>
                 {["Root Canal Treatment", "Tooth Surgery", "Teeth Cleaning", "Dental Fillings", "Teeth Whitening", "Dental Implants"].map((s) => (
                   <a
                     key={s}
                     href="#services"
                     onClick={(e) => handleNavClick(e, "#services")}
-                    style={{ color: "#94a3b8", fontSize: "0.875rem", textDecoration: "none", transition: "color 0.15s" }}
-                    onMouseEnter={(e) => (e.currentTarget.style.color = "#0d9488")}
-                    onMouseLeave={(e) => (e.currentTarget.style.color = "#94a3b8")}
+                    style={{ color: "#94a3b8", fontSize: "0.9375rem", textDecoration: "none", transition: "all 0.2s ease", fontWeight: 500 }}
+                    onMouseEnter={(e) => { e.currentTarget.style.color = "#2dd4bf"; e.currentTarget.style.transform = "translateX(4px)"; }}
+                    onMouseLeave={(e) => { e.currentTarget.style.color = "#94a3b8"; e.currentTarget.style.transform = "translateX(0)"; }}
                   >
                     {s}
                   </a>
@@ -1214,47 +1260,53 @@ export default function Home() {
 
             {/* Contact */}
             <div>
-              <h4 style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontWeight: 700, color: "white", marginBottom: "1rem", fontSize: "0.9375rem" }}>Contact</h4>
-              <div style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
-                <div style={{ display: "flex", gap: "0.625rem", alignItems: "flex-start" }}>
-                  <MapPin size={16} color="#0d9488" style={{ flexShrink: 0, marginTop: 2 }} />
-                  <span style={{ color: "#94a3b8", fontSize: "0.875rem", lineHeight: 1.6 }}>
+              <h4 style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontWeight: 800, color: "white", marginBottom: "1.5rem", fontSize: "1.0625rem", letterSpacing: "-0.01em" }}>Contact</h4>
+              <div style={{ display: "flex", flexDirection: "column", gap: "1.25rem" }}>
+                <div style={{ display: "flex", gap: "0.875rem", alignItems: "flex-start" }}>
+                  <MapPin size={18} color="#2dd4bf" style={{ flexShrink: 0, marginTop: 2 }} />
+                  <span style={{ color: "#94a3b8", fontSize: "0.9375rem", lineHeight: 1.7, fontWeight: 500 }}>
                     Pillar No 92, Attapur Main Rd,<br />Moghal Nagar, Hyderabad - 500006
                   </span>
                 </div>
-                <div style={{ display: "flex", gap: "0.625rem", alignItems: "center" }}>
-                  <Phone size={16} color="#0d9488" style={{ flexShrink: 0 }} />
-                  <a href="tel:+919247814035" style={{ color: "#94a3b8", fontSize: "0.875rem", textDecoration: "none" }}>092478 14035</a>
+                <div style={{ display: "flex", gap: "0.875rem", alignItems: "center" }}>
+                  <Phone size={18} color="#2dd4bf" style={{ flexShrink: 0 }} />
+                  <a href="tel:+919247814035" style={{ color: "#94a3b8", fontSize: "0.9375rem", textDecoration: "none", fontWeight: 500, transition: "color 0.2s ease" }} onMouseEnter={e => e.currentTarget.style.color = "white"} onMouseLeave={e => e.currentTarget.style.color = "#94a3b8"}>092478 14035</a>
                 </div>
-                <div style={{ display: "flex", gap: "0.625rem", alignItems: "center" }}>
-                  <Clock size={16} color="#0d9488" style={{ flexShrink: 0 }} />
-                  <span style={{ color: "#94a3b8", fontSize: "0.875rem" }}>Open until 9:00 PM</span>
+                <div style={{ display: "flex", gap: "0.875rem", alignItems: "center" }}>
+                  <Clock size={18} color="#2dd4bf" style={{ flexShrink: 0 }} />
+                  <span style={{ color: "#94a3b8", fontSize: "0.9375rem", fontWeight: 500 }}>Open until 9:00 PM</span>
                 </div>
               </div>
             </div>
           </div>
+        </div>
 
-          <div
-            style={{
-              borderTop: "1px solid rgba(255,255,255,0.08)",
-              marginTop: "3rem",
-              padding: "1.25rem 0",
-              textAlign: "center",
-            }}
-          >
-            <p style={{ color: "#64748b", fontSize: "0.8125rem" }}>
-              2025 A-One Dental Clinic, Hyderabad. All rights reserved.
-            </p>
-          </div>
+        <div
+          style={{
+            background: "#06101e",
+            marginTop: "4rem",
+            padding: "1.5rem 0",
+            textAlign: "center",
+            position: "relative",
+            zIndex: 1,
+          }}
+        >
+          <p style={{ color: "#64748b", fontSize: "0.875rem", fontWeight: 500 }}>
+            2025 A-One Dental Clinic, Hyderabad. All rights reserved.
+          </p>
         </div>
       </footer>
 
       {/* Responsive Styles */}
       <style>{`
+        @media (max-width: 1024px) {
+          .hero-grid { gap: 3rem !important; }
+        }
         @media (max-width: 900px) {
           .hero-grid { grid-template-columns: 1fr !important; }
           .hero-grid > :nth-child(2) { display: none; }
-          .trust-grid { grid-template-columns: repeat(2, 1fr) !important; }
+          #about .hero-grid > :nth-child(2) { display: block; }
+          .trust-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 1.5rem !important; }
           .services-grid { grid-template-columns: repeat(2, 1fr) !important; }
           .why-grid { grid-template-columns: repeat(2, 1fr) !important; }
           .reviews-grid { grid-template-columns: 1fr !important; }
@@ -1264,11 +1316,11 @@ export default function Home() {
           .stat-grid { grid-template-columns: repeat(2, 1fr) !important; }
         }
         @media (max-width: 640px) {
-          .trust-grid { grid-template-columns: repeat(2, 1fr) !important; }
+          .trust-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 1rem !important; }
           .services-grid { grid-template-columns: 1fr !important; }
           .why-grid { grid-template-columns: 1fr !important; }
           .gallery-masonry { grid-template-columns: 1fr !important; }
-          .footer-grid { grid-template-columns: 1fr !important; }
+          .footer-grid { grid-template-columns: 1fr !important; gap: 2.5rem !important; }
           .stat-grid { grid-template-columns: repeat(2, 1fr) !important; }
         }
         .md\\:hidden { display: none; }
